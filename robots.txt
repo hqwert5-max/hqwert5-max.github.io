@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hqwert5-max.github.io/cheongyak-tools/sitemap.xml
