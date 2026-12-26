@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴사 후 건강보험료 계산기 2027 — 지역가입자 vs 임의계속가입 비교</title>
+<meta name="description" content="퇴사하면 건강보험료가 얼마 나올까? 2027년 요율로 지역가입자 보험료와 임의계속가입 보험료를 나란히 계산해 어느 쪽이 싼지 바로 보여 줍니다. 입력값은 서버로 보내지 않습니다.">
+<link rel="canonical" href="https://hqwert5-max.github.io/tools/health-after-quit.html">
+<meta name="google-adsense-account" content="ca-pub-3032951170375115">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3032951170375115" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6f6f3;color:#161616}
+main{max-width:600px;margin:0 auto;padding:28px 18px 60px}h1{font-size:24px;margin:0 0 6px;line-height:1.35}p.s{color:#666;margin:0 0 22px;font-size:14px;line-height:1.6}
+.c{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px #0001}.c h2{font-size:16px;margin:0 0 4px}
+label{display:block;font-size:14px;margin:14px 0 4px;font-weight:600}label small{font-weight:400;color:#767676}
+input[type=number]{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400}
+.v{font-size:20px;font-weight:800;text-align:center;margin:4px 0 14px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.b{border:1px solid #e3e3e3;border-radius:12px;padding:14px;text-align:center}.b.win{border:2px solid #1a7f37}
+.b span{font-size:13px;color:#555}.b b{display:block;font-size:22px;margin-top:4px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}.n{font-size:13px;color:#666;line-height:1.7}
+article{line-height:1.75;font-size:15px;margin-top:28px}article h2{font-size:20px;margin:30px 0 10px}article li{margin:6px 0}article ul,article ol{padding-left:22px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #e3e3e3;padding:8px 10px;text-align:left}th{background:#f0f0ec}
+</style>
+</head>
+<body><main>
+<h1>퇴사 후 건강보험료 계산기 (2027년)</h1>
+<p class="s">지역가입자로 바뀔 때와 임의계속가입을 신청할 때의 월 보험료를 나란히 비교합니다. 금액 단위는 모두 <strong>만원</strong>입니다. 입력값은 서버로 보내지 않습니다.</p>
+<div class="c"><h2>1. 퇴사 전 월급</h2>
+<label for="pay">최근 12개월 평균 보수월액 <small>(세전, 만원)</small></label><input type="number" id="pay" min="0" inputmode="decimal" value="350">
+</div>
+<div class="c"><h2>2. 지역보험료에 반영될 세대 연소득</h2>
+<label for="wage">근로소득 <small>(총급여, 연 만원 · 50%만 반영)</small></label><input type="number" id="wage" min="0" inputmode="decimal" value="4200">
+<p class="n" style="margin:6px 0 0">지역보험료는 지난 소득 자료로 매기므로 퇴사 직후에는 전 직장 연봉을 넣어 보세요. 소득 조정이 받아들여진 경우를 보려면 0을 넣으면 됩니다.</p>
+<label for="pen">공적연금소득 <small>(연 만원 · 50%만 반영)</small></label><input type="number" id="pen" min="0" inputmode="decimal" value="0">
+<label for="biz">사업·기타소득 <small>(필요경비 뺀 금액, 연 만원)</small></label><input type="number" id="biz" min="0" inputmode="decimal" value="0">
+<label for="fin">이자·배당소득 <small>(연 만원 · 1천만원 이하면 제외)</small></label><input type="number" id="fin" min="0" inputmode="decimal" value="0">
+</div>
+<div class="c"><h2>3. 세대 재산</h2>
+<label for="prop">재산세 과세표준 합계 <small>(만원 · 재산세 고지서에 있음, 시세 아님)</small></label><input type="number" id="prop" min="0" inputmode="decimal" value="0">
+<label class="chk"><input type="checkbox" id="own"> 세대가 주택을 소유하고 있다</label>
+<div id="rent"><label for="dep">전월세 보증금 <small>(만원)</small></label><input type="number" id="dep" min="0" inputmode="decimal" value="20000">
+<label for="mon">월세 <small>(만원)</small></label><input type="number" id="mon" min="0" inputmode="decimal" value="0"></div>
+</div>
+<div class="c" id="out" aria-live="polite"></div>
+<p class="n">참고용 추정치입니다. 세대 경감(노인·장애인·한부모 등), 주택 대출금 공제, 보험료 상한은 반영하지 않았습니다. 실제 고지액은 국민건강보험공단(1577-1000)에서 확인하세요. 이 사이트는 공단과 관계없는 개인 운영 사이트입니다.</p>
+<article>
+<h2>왜 퇴사하면 보험료가 달라지나</h2>
+<p>직장가입자는 월급에 보험료율을 곱하고 그 절반을 회사가 냅니다. 퇴사해서 지역가입자가 되면 회사 부담이 사라지고, 월급 대신 <strong>세대의 소득과 재산</strong>으로 보험료를 매깁니다. 그래서 집이나 다른 소득이 있으면 오르고, 재산과 소득이 적으면 오히려 내려가기도 합니다.</p>
+<h2>세 가지 선택지</h2>
+<div class="tw"><table>
+<tr><th>방법</th><th>보험료 기준</th><th>확인할 점</th></tr>
+<tr><td>피부양자</td><td>본인 보험료 없음</td><td>직장가입자인 가족이 있고 소득·재산·부양 요건을 모두 갖춰야 합니다. 가능하면 가장 먼저 확인하세요.</td></tr>
+<tr><td>임의계속가입</td><td>퇴사 전 12개월 평균 보수월액</td><td>신청 기한이 있고 최대 36개월입니다.</td></tr>
+<tr><td>지역가입자</td><td>세대 소득 + 재산</td><td>따로 신청하지 않으면 이쪽으로 바뀝니다.</td></tr>
+</table></div>
+<h2>임의계속가입 조건과 기한</h2>
+<ul>
+<li><strong>조건</strong>: 퇴사 전 18개월 동안 직장가입자 자격을 유지한 기간이 통산 1년 이상</li>
+<li><strong>신청 기한</strong>: 지역가입자가 된 뒤 처음 고지받은 보험료의 <strong>납부기한에서 2개월이 지나기 전</strong>. 넘기면 신청할 수 없습니다.</li>
+<li><strong>기간</strong>: 퇴사 다음 날부터 최대 36개월</li>
+<li><strong>주의</strong>: 신청 후 첫 보험료를 납부기한부터 2개월이 지나도록 내지 않으면 자격을 잃습니다.</li>
+</ul>
+<p>임의계속가입자는 보수월액보험료를 전액 본인이 내지만 고시에 따라 50%가 경감되어, 재직 때 본인이 내던 금액과 비슷해집니다.</p>
+<h2>계산 방법</h2>
+<ul>
+<li><strong>지역가입자</strong> = 소득월액 × 7.19% + 재산점수 × 211.5원. 소득월액이 28만원 이하면 소득분은 하한액(20,160원)을 적용합니다.</li>
+<li><strong>재산점수</strong>: 재산세 과세표준과 전월세 평가액을 더하고 1억원을 뺀 금액을 60등급 표에 대입합니다. 전월세 평가액은 (보증금 + 월세 × 40) × 30%이며 주택이 없는 세대에만 적용합니다.</li>
+<li><strong>임의계속가입</strong> = 평균 보수월액 × 7.19% × 50%. 보수 외 소득이 연 2천만원을 넘으면 넘는 부분의 보험료가 더해집니다.</li>
+<li><strong>장기요양보험료</strong> = 건강보험료 × (0.9994% ÷ 7.19%), 약 13.9%</li>
+</ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 퇴사했는데 예전 소득으로 보험료가 나왔습니다.</strong><br>지역보험료의 소득은 1~10월에는 전전년도, 11~12월에는 전년도 자료를 씁니다. 퇴사나 폐업으로 소득이 줄었다면 공단에 소득 조정 신청이 가능한지 문의하세요. 이 계산기에서는 2번 칸에 근로소득을 넣은 경우와 0으로 둔 경우를 각각 비교해 보면 됩니다.</p>
+<p><strong>Q. 자동차도 보험료에 들어가나요?</strong><br>현행 재산 점수 대상은 토지·건축물·주택·선박·항공기와 전월세입니다. 자동차는 들어가지 않습니다.</p>
+<p><strong>Q. 2027년에 하한액이 오르나요?</strong><br>하한액 인상 개편안이 2026년 7월에 보도됐지만, 이 페이지를 만들 때 확정 고시는 확인하지 못해 2026년 고시 금액(20,160원)으로 계산했습니다.</p>
+<p class="n">근거: 국민건강보험법 제110조, 같은 법 시행령 제41조·제42조·제44조·별표 4, 시행규칙 제44조·제45조·별표 8, 보험료 경감고시, 월별 건강보험료액의 상한과 하한에 관한 고시(제2025-222호), 2026-09-08 건강보험정책심의위원회 결과. 최종 확인일: 2026-12-27</p>
+</article>
+<p class="n"><a href="/">도구 모음</a> · <a href="/about.html">소개·문의</a> · <a href="/cheongyak-tools/privacy.html">개인정보처리방침</a></p>
+</main>
+<script>
+/*CALC*/
+const RATE=.0719,LTC=.009994/.0719,PT=211.5,MIN=20160;
+const UP=[450,900,1350,1800,2250,2700,3150,3600,4050,4500,5020,5590,6220,6930,7710,8590,9570,10700,11900,13300,14800,16400,18300,20400,22700,25300,28100,31300,34900,38800,43200,48100,53600,59700,66500,74000,82400,91800,103000,114000,127000,142000,158000,176000,196000,218000,242000,270000,300000,330000,363000,399300,439230,483153,531468,584615,643077,707385,778124,Infinity];
+const SC=[22,44,66,97,122,146,171,195,219,244,268,294,320,344,365,386,412,439,465,490,516,535,559,586,611,637,659,681,706,731,757,785,812,841,881,921,961,1001,1041,1091,1141,1191,1241,1291,1341,1391,1451,1511,1571,1641,1711,1781,1851,1921,1991,2061,2131,2201,2271,2341];
+const f10=x=>Math.floor(x/10+1e-9)*10;
+function calc(i){
+ const fin=i.fin>1000?i.fin:0;
+ const m=(i.wage*.5+i.pen*.5+i.biz+fin)/12;
+ const inc=m<=28?MIN:m*1e4*RATE;
+ const rent=i.own?0:(i.dep+i.mon*40)*.3;
+ const base=i.prop+rent-10000;
+ const pts=base>0?SC[UP.findIndex(u=>base<=u)]:0;
+ const h=f10(inc+pts*PT),hl=f10(h*LTC);
+ const raw=i.pen+i.biz+fin;
+ const ex=raw>2000?(raw-2000)/12*((i.pen*.5+i.biz+fin)/raw):0;
+ const c=f10(i.pay*1e4*RATE*.5)+f10(ex*1e4*RATE),cl=f10(c*LTC);
+ return{inc,pts,prem:pts*PT,h,hl,local:h+hl,c,cl,cont:c+cl};
+}
+/*END*/
+const $=id=>document.getElementById(id),w=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function run(){
+ $('rent').hidden=$('own').checked;
+ const i={own:$('own').checked};['pay','wage','pen','biz','fin','prop','dep','mon'].forEach(k=>i[k]=Math.max(0,+$(k).value||0));
+ if(!i.pay){$('out').innerHTML='<div class="v">퇴사 전 평균 월급을 넣어 주세요</div>';return}
+ const r=calc(i),d=Math.abs(r.local-r.cont),L=r.local<r.cont;
+ $('out').innerHTML='<div class="v">'+(d===0?'두 방법의 보험료가 같습니다':(L?'지역가입자':'임의계속가입')+'가 월 '+w(d)+' 쌉니다').replace('임의계속가입가','임의계속가입이')+'</div><div class="two"><div class="b'+(L&&d?' win':'')+'"><span>지역가입자 (월)</span><b>'+w(r.local)+'</b></div><div class="b'+(!L&&d?' win':'')+'"><span>임의계속가입 (월)</span><b>'+w(r.cont)+'</b></div></div><div style="margin-top:12px"><div class="r"><span>지역: 소득분</span><span>'+w(r.inc)+'</span></div><div class="r"><span>지역: 재산분 ('+r.pts.toLocaleString()+'점)</span><span>'+w(r.prem)+'</span></div><div class="r"><span>지역: 장기요양</span><span>'+w(r.hl)+'</span></div><div class="r"><span>임의계속: 건강보험 (50% 경감 후)</span><span>'+w(r.c)+'</span></div><div class="r"><span>임의계속: 장기요양</span><span>'+w(r.cl)+'</span></div></div>';
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',run));run();
+</script>
+</body></html>
