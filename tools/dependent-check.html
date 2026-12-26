@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>건강보험 피부양자 자격 체크 — 소득·재산·부양 요건 한 번에 확인</title>
+<meta name="description" content="직장에 다니는 가족의 건강보험 피부양자가 될 수 있는지 관계·동거·소득·재산을 넣어 바로 확인합니다. 현행 시행규칙 별표 1·별표 1의2 기준. 입력값은 서버로 보내지 않습니다.">
+<link rel="canonical" href="https://hqwert5-max.github.io/tools/dependent-check.html">
+<meta name="google-adsense-account" content="ca-pub-3032951170375115">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3032951170375115" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6f6f3;color:#161616}
+main{max-width:600px;margin:0 auto;padding:28px 18px 60px}h1{font-size:24px;margin:0 0 6px;line-height:1.35}p.s{color:#666;margin:0 0 22px;font-size:14px;line-height:1.6}
+.c{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px #0001}.c h2{font-size:16px;margin:0 0 4px}
+label{display:block;font-size:14px;margin:14px 0 4px;font-weight:600}label small{font-weight:400;color:#767676}
+input[type=number]{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400}
+.v{font-size:20px;font-weight:800;text-align:center;margin:4px 0 14px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.b{border:1px solid #e3e3e3;border-radius:12px;padding:14px;text-align:center}.b.win{border:2px solid #1a7f37}
+.b span{font-size:13px;color:#555}.b b{display:block;font-size:22px;margin-top:4px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}.n{font-size:13px;color:#666;line-height:1.7}
+article{line-height:1.75;font-size:15px;margin-top:28px}article h2{font-size:20px;margin:30px 0 10px}article li{margin:6px 0}article ul,article ol{padding-left:22px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #e3e3e3;padding:8px 10px;text-align:left}th{background:#f0f0ec}
+select{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;font-size:16px;background:#fff}td:first-child,th:first-child{white-space:nowrap}[hidden]{display:none!important}.chk input{flex:none}.yes{color:#1a7f37;font-weight:700}.no{color:#b3261e;font-weight:700;text-align:right}.mid{color:#8a5a00;font-weight:700;text-align:right}
+</style>
+</head>
+<body><main>
+<h1>건강보험 피부양자 자격 체크</h1>
+<p class="s">직장에 다니는 가족 밑으로 들어갈 수 있는지 부양·소득·재산 요건을 차례로 확인합니다. 금액 단위는 모두 <strong>만원(연간)</strong>입니다. 입력값은 서버로 보내지 않습니다.</p>
+<div class="c"><h2>1. 가족 관계</h2>
+<label for="rel">나는 직장가입자의</label>
+<select id="rel"><option value="spouse">배우자</option><option value="parent">부모</option><option value="child">자녀</option><option value="sib">형제·자매</option><option value="inlaw">배우자의 부모 (장인·장모·시부모)</option><option value="childsp">사위·며느리</option><option value="grand">조부모·외조부모</option><option value="grandinlaw">배우자의 조부모·외조부모</option><option value="gchild">손자녀·외손자녀</option><option value="stepchild">배우자의 자녀 (나와 법률상 친자 아님)</option></select>
+<div id="fMar"><label for="mar">나의 혼인 상태</label><select id="mar"><option value="s">미혼</option><option value="m">기혼</option><option value="d">이혼·사별</option></select></div>
+<label class="chk"><input type="checkbox" id="live" checked> 직장가입자와 함께 산다 (동거)</label>
+<div id="fSib"><label for="cat">다음 중 해당하는 것</label><select id="cat"><option value="y">30세 미만</option><option value="o">65세 이상</option><option value="d">등록 장애인 또는 국가유공자·보훈보상대상자 상이등급</option><option value="n">해당 없음</option></select></div>
+<label class="chk" id="fQ1"><input type="checkbox" id="q1"> <span id="tQ1"></span></label>
+<label class="chk" id="fQ2"><input type="checkbox" id="q2"> 나에게 보수나 소득이 있는 자녀(직계비속)가 있다</label>
+<label class="chk"><input type="checkbox" id="dis"> 나는 등록 장애인 또는 국가유공자·보훈보상대상자 상이등급 판정자다</label>
+</div>
+<div class="c"><h2>2. 나의 연소득</h2>
+<label for="a_pen">연금소득 <small>(국민·공무원연금 등, 받은 금액 전부)</small></label><input type="number" id="a_pen" min="0" inputmode="decimal" value="0">
+<label for="a_wage">근로소득 <small>(총급여)</small></label><input type="number" id="a_wage" min="0" inputmode="decimal" value="0">
+<label class="chk"><input type="checkbox" id="a_quit"> 이미 퇴사해서 지금은 끊긴 급여다</label>
+<label for="a_fin">이자·배당소득 <small>(합계 1천만원 이하면 제외)</small></label><input type="number" id="a_fin" min="0" inputmode="decimal" value="0">
+<label for="a_etc">기타소득 <small>(필요경비 뺀 금액)</small></label><input type="number" id="a_etc" min="0" inputmode="decimal" value="0">
+<label for="a_biz">사업소득 <small>(필요경비 뺀 금액, 프리랜서 3.3%·주택임대 포함)</small></label><input type="number" id="a_biz" min="0" inputmode="decimal" value="0">
+<label class="chk"><input type="checkbox" id="a_reg"> 사업자등록이 있다</label>
+<label class="chk"><input type="checkbox" id="a_rent"> 사업소득에 주택임대소득이 있다</label>
+</div>
+<div class="c" id="fSp"><h2>3. 내 배우자의 연소득</h2>
+<p class="n" style="margin:6px 0 0">기혼이면 부부 모두 소득요건을 갖춰야 합니다.</p>
+<label for="b_pen">연금소득</label><input type="number" id="b_pen" min="0" inputmode="decimal" value="0">
+<label for="b_wage">근로소득 <small>(총급여)</small></label><input type="number" id="b_wage" min="0" inputmode="decimal" value="0">
+<label class="chk"><input type="checkbox" id="b_quit"> 이미 퇴사해서 지금은 끊긴 급여다</label>
+<label for="b_fin">이자·배당소득</label><input type="number" id="b_fin" min="0" inputmode="decimal" value="0">
+<label for="b_etc">기타소득</label><input type="number" id="b_etc" min="0" inputmode="decimal" value="0">
+<label for="b_biz">사업소득</label><input type="number" id="b_biz" min="0" inputmode="decimal" value="0">
+<label class="chk"><input type="checkbox" id="b_reg"> 사업자등록이 있다</label>
+<label class="chk"><input type="checkbox" id="b_rent"> 사업소득에 주택임대소득이 있다</label>
+<label class="chk"><input type="checkbox" id="b_dis"> 등록 장애인 또는 상이등급 판정자다</label>
+</div>
+<div class="c"><h2>나의 재산</h2>
+<label for="prop">재산세 과세표준 합계 <small>(만원 · 재산세 고지서에 있음, 시세·공시가격 아님)</small></label><input type="number" id="prop" min="0" inputmode="decimal" value="0">
+</div>
+<div class="c" id="out" aria-live="polite"></div>
+<p class="n">참고용입니다. 재혼 가정·친생부모, 재건축 사업소득 등 예외와 외국인 요건은 반영하지 않았습니다. 최종 판정은 국민건강보험공단(1577-1000)이 합니다. 이 사이트는 공단과 관계없는 개인 운영 사이트입니다.</p>
+<article>
+<h2>피부양자가 되려면 세 가지를 모두 갖춰야 합니다</h2>
+<div class="tw"><table>
+<tr><th>요건</th><th>기준</th></tr>
+<tr><td>부양</td><td>배우자, 직계존속·직계비속(배우자 쪽 포함), 조건에 맞는 형제·자매. 관계에 따라 동거 여부와 혼인 상태를 봅니다.</td></tr>
+<tr><td>소득</td><td>연 2천만원 이하이면서 사업소득이 없을 것. 기혼이면 부부 모두 충족해야 합니다.</td></tr>
+<tr><td>재산</td><td>재산세 과세표준 5억 4천만원 이하. 5억 4천만원 초과 9억원 이하면 연소득이 1천만원 이하여야 합니다. 형제·자매는 1억 8천만원 이하입니다.</td></tr>
+</table></div>
+<h2>사업소득은 원칙적으로 0원이어야 합니다</h2>
+<p>다음 중 하나에 해당하고 사업소득이 연 500만원 이하일 때만 사업소득이 없는 것으로 봅니다.</p>
+<ul>
+<li>사업자등록이 없는 경우 (주택임대소득이 있으면 제외)</li>
+<li>등록 장애인이거나 국가유공자·보훈보상대상자로 상이등급 판정을 받은 경우</li>
+</ul>
+<p>기준은 매출이 아니라 필요경비를 뺀 <strong>사업소득금액</strong>입니다.</p>
+<h2>형제·자매는 조건이 더 까다롭습니다</h2>
+<p>30세 미만, 65세 이상, 등록 장애인, 상이등급 판정자 중 하나여야 하고 미혼(이혼·사별 포함)이어야 합니다. 부모에게 보수나 소득이 있으면 인정되지 않습니다.</p>
+<h2>신고는 90일 안에</h2>
+<p>자격이 바뀐 날부터 <strong>90일 이내</strong>에 신고하면 그날로 거슬러 피부양자가 됩니다. 90일을 넘기면 원칙적으로 신고서를 낸 날부터 인정되므로 그 사이 지역보험료를 내야 할 수 있습니다. 신고는 직장가입자가 합니다.</p>
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 퇴사 전 연봉이 2천만원을 넘으면 안 되나요?</strong><br>공단은 1~10월에는 전전년도(연금소득은 전년도), 11~12월에는 전년도 소득 자료를 봅니다. 그래서 끊긴 급여가 자료에 남아 있을 수 있습니다. 퇴직 사실을 어떻게 반영하는지는 신고 전에 공단에 확인하세요. 이 도구는 이런 경우를 「공단 확인 필요」로 표시합니다.</p>
+<p><strong>Q. 실업급여도 소득에 들어가나요?</strong><br>소득세법상 비과세소득은 합산하지 않습니다. 고용보험 실업급여는 비과세입니다.</p>
+<p><strong>Q. 연금은 절반만 반영하지 않나요?</strong><br>50% 반영은 보험료를 계산할 때의 이야기입니다. 피부양자 소득요건은 연금소득 전액으로 따집니다.</p>
+<p><strong>Q. 배우자의 재산도 합치나요?</strong><br>부부 모두 충족해야 한다는 조항은 소득요건에만 있습니다. 재산요건은 피부양자가 되려는 본인 기준입니다.</p>
+<p>피부양자가 안 된다면 <a href="/tools/health-after-quit.html">퇴사 후 건강보험료 계산기</a>로 지역가입자와 임의계속가입 중 어느 쪽이 싼지 비교해 보세요.</p>
+<p class="n">근거: 국민건강보험법 제5조, 같은 법 시행령 제41조·제41조의2, 시행규칙 제2조·제44조·별표 1·별표 1의2(보건복지부령 제1202호, 2026-09-28 시행). 최종 확인일: 2026-12-27</p>
+</article>
+<p class="n"><a href="/">도구 모음</a> · <a href="/about.html">소개·문의</a> · <a href="/cheongyak-tools/privacy.html">개인정보처리방침</a></p>
+</main>
+<script>
+/*CALC*/
+const Q1={parent:'나와 함께 사는 다른 자녀 중 보수나 소득이 있는 사람이 있다',inlaw:'나와 함께 사는 다른 자녀 중 보수나 소득이 있는 사람이 있다',grand:'나와 함께 사는 직계비속(자녀·손자녀) 중 보수나 소득이 있는 사람이 있다'};
+Q1.grandinlaw=Q1.grand;
+// 어떤 추가 질문이 필요한지
+function ask(i){
+ const r=i.rel,up=['parent','inlaw','grand','grandinlaw'].includes(r);let q1='';
+ if(up&&!i.live)q1=Q1[r];
+ if(r==='gchild')q1=i.live?'나의 부모 중 보수나 소득이 있는 사람이 있다':'나의 부모(아버지 또는 어머니)가 있다';
+ if(r==='sib')q1=i.live?'부모에게 보수나 소득이 있다':'부모 또는 나와 함께 사는 다른 형제·자매에게 보수나 소득이 있다';
+ const single=r==='sib'||(r==='stepchild'&&i.live)||(['child','gchild'].includes(r)&&!i.live);
+ return{q1,single,q2:single&&i.mar==='d'};
+}
+function support(i){
+ const a=ask(i),r=i.rel;
+ if(['childsp','stepchild'].includes(r)&&!i.live)return'이 관계는 직장가입자와 함께 살아야 인정됩니다';
+ if(r==='sib'&&i.cat==='n')return'형제·자매는 30세 미만, 65세 이상, 등록 장애인, 상이등급 판정자만 인정됩니다';
+ if(a.single&&i.mar==='m')return r==='sib'||r==='stepchild'?'기혼이면 인정되지 않습니다':'따로 사는 기혼 자녀·손자녀는 인정되지 않습니다';
+ if(a.q1&&i.q1)return r==='gchild'&&!i.live?'따로 사는 손자녀는 부모가 없어야 인정됩니다':'보수나 소득이 있는 다른 가족이 있어 인정되지 않습니다';
+ if(a.q2&&i.q2)return'보수나 소득이 있는 자녀가 있어 인정되지 않습니다';
+ return'';
+}
+function total(p,noWage){return p.pen+(noWage?0:p.wage)+(p.fin>1000?p.fin:0)+p.etc+p.biz}
+function income(p,noWage){
+ if(p.biz>0&&!(p.biz<=500&&(p.dis||(!p.reg&&!p.rent))))return'사업소득이 있어 충족하지 못합니다';
+ const t=total(p,noWage);return t>2000?'연소득 '+t.toLocaleString()+'만원으로 2천만원을 넘습니다':'';
+}
+function property(rel,prop,t){
+ if(rel==='sib')return prop>18000?'형제·자매는 과세표준 1억 8천만원 이하여야 합니다':'';
+ if(prop<=54000)return'';
+ if(prop>90000)return'과세표준이 9억원을 넘습니다';
+ return t>1000?'과세표준이 5억 4천만원을 넘으면 연소득이 1천만원 이하여야 합니다':'';
+}
+function judge(i){
+ const mar=i.rel==='spouse'||i.rel==='childsp'?'m':i.mar;const d=i.a.dis||(i.rel==='sib'&&i.cat==='d');i={...i,mar,cat:d?'d':i.cat,a:{...i.a,dis:d}};
+ // 직장가입자의 배우자로 들어갈 때 상대 배우자는 직장가입자 본인이라 따로 보지 않는다
+ const couple=mar==='m'&&i.rel!=='spouse';
+ const go=q=>({sup:support(i),inc:income(i.a,q&&i.a.quit),sp:couple?income(i.b,q&&i.b.quit):'',prop:property(i.rel,i.prop,total(i.a,q&&i.a.quit))});
+ const r=go(false),x=go(true),ok=o=>!o.sup&&!o.inc&&!o.sp&&!o.prop;
+ return{...r,couple,alt:x,v:ok(r)?'ok':ok(x)?'check':'no'};
+}
+/*END*/
+const $=id=>document.getElementById(id),n=id=>Math.max(0,+$(id).value||0),c=id=>$(id).checked;
+function run(){
+ const P=k=>({pen:n(k+'_pen'),wage:n(k+'_wage'),fin:n(k+'_fin'),etc:n(k+'_etc'),biz:n(k+'_biz'),reg:c(k+'_reg'),rent:c(k+'_rent'),quit:c(k+'_quit'),dis:k==='a'?c('dis'):c('b_dis')});
+ const i={rel:$('rel').value,live:c('live'),mar:$('mar').value,cat:$('cat').value,q1:c('q1'),q2:c('q2'),a:P('a'),b:P('b'),prop:n('prop')};
+ const a=ask(i),r=judge(i);
+ $('fMar').hidden=i.rel==='spouse'||i.rel==='childsp';$('fSib').hidden=i.rel!=='sib';$('fQ1').hidden=!a.q1;$('tQ1').textContent=a.q1;$('fQ2').hidden=!a.q2;$('fSp').hidden=!r.couple;
+ const row=(t,bad,alt)=>'<div class="r"><span>'+t+'</span><span class="'+(bad?(alt?'no':'mid'):'yes')+'">'+(bad?(alt?bad:'끊긴 급여 반영 여부 확인 필요'):'충족')+'</span></div>';
+ $('out').innerHTML='<div class="v">'+{ok:'피부양자가 될 수 있습니다',check:'공단 확인이 필요합니다',no:'지금 조건으로는 어렵습니다'}[r.v]+'</div>'+row('부양요건',r.sup,r.alt.sup)+row('소득요건 (본인)',r.inc,r.alt.inc)+(r.couple?row('소득요건 (배우자)',r.sp,r.alt.sp):'')+row('재산요건',r.prop,r.alt.prop)+'<p class="n">'+{ok:'자격이 바뀐 날부터 90일 안에 직장가입자가 신고해야 그날부터 인정됩니다.',check:'퇴사 전 급여를 빼면 요건을 충족합니다. 신고 전에 공단에 퇴직 사실이 반영되는지 확인하세요.',no:'<a href="/tools/health-after-quit.html">지역가입자와 임의계속가입 보험료 비교하기</a>'}[r.v]+'</p>';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',run));run();
+</script>
+</body></html>
